@@ -48,7 +48,7 @@ Cypress.Commands.add('loginDependentesSJ', (
         login()
     }
 });
-Cypress.Commands.add('loginSemDependentesSJ', (
+Cypress.Commands.add('loginBasicoSJ', (
     user = Cypress.env('Zaccaro'),
     password = Cypress.env('PASSWORD1'),
     { cacheSession = true } = {},

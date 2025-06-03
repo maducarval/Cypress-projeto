@@ -1,3 +1,5 @@
+import { faker } from '@faker-js/faker';
+
 Cypress.Commands.add('imovelOFGeneral1', () => {
     cy.get('#field_endereco').type('imovelOFGeneralteste');
     cy.get('#field_cep').type('54123-678');
@@ -143,21 +145,40 @@ Cypress.Commands.add('imovelCaboTaifeiro', () => {
 });
 
 Cypress.Commands.add('imovelTeste', () => {
-    cy.get('[data-cy="ativo"]').check();
-    cy.get('[data-cy="organizacaoMilitar"]').select('CLA');
+    cy.BotaoCriar();
     cy.get('[data-cy="tipoImovel"]').select('Casa');
     cy.get('[data-cy="numeroQuartos"]').type('2');
     cy.get('[data-cy="metragem"]').type('50');
     cy.get('[data-cy="cep"]').type('70375000')
-    cy.get('[data-cy="endereco"]').type('SQS 112 Blocos “B”');
+    cy.get('[data-cy="endereco"]').type(faker.random.words(3));
     cy.get('[data-cy="numeroEndereco"]').type('12');
-    cy.get('[data-cy="complemento"]').type('Asa sul');
-    cy.get('[data-cy="bairro"]').type('Brasilia');
-    cy.get('[data-cy="cidade"]').type('asa sul');
-    cy.get('[data-cy="estado"]').type('DF');
+    cy.get('[data-cy="complemento"]').type(faker.random.words(4));
+    cy.get('[data-cy="bairro"]').type(faker.random.words(1));
+    cy.get('[data-cy="cidade"]').type(faker.random.words(1));
+    cy.get('[data-cy="estado"]').type(faker.random.words(1));
     cy.get('[data-cy="dataConstrucao"]').type('20022025');
     cy.get('[data-cy="natureza"]').select('Funcional');
     cy.get('[data-cy="categoriaHierarquica"]').select('SO_SGT');
-    cy.get('[data-cy="statusOcupacaoPNR"]').select('Termo Permissão Ocupação');
-    cy.get('[data-cy="observacoes"]').type('teste teste teste');
+    cy.get('[data-cy="observacoes"]').type(faker.random.words(4));
+    cy.BotaoSalvar()
+});
+
+Cypress.Commands.add('imovelComImagem', () => {
+    cy.BotaoCriar();
+    cy.get('[data-cy="tipoImovel"]').select('Casa');
+    cy.get('[data-cy="numeroQuartos"]').type('2');
+    cy.get('[data-cy="metragem"]').type('50');
+    cy.get('[data-cy="cep"]').type('70375000')
+    cy.get('[data-cy="endereco"]').type(faker.random.words(3));
+    cy.get('[data-cy="numeroEndereco"]').type('12');
+    cy.get('[data-cy="complemento"]').type(faker.random.words(4));
+    cy.get('[data-cy="bairro"]').type(faker.random.words(1));
+    cy.get('[data-cy="cidade"]').type(faker.random.words(1));
+    cy.get('[data-cy="estado"]').type(faker.random.words(1));
+    cy.get('[data-cy="dataConstrucao"]').type('20022025');
+    cy.get('[data-cy="natureza"]').select('Funcional');
+    cy.get('[data-cy="categoriaHierarquica"]').select('SO_SGT');
+    cy.get('[data-cy="observacoes"]').type(faker.random.words(4));
+    cy.get('.upload-container > .input-group > .btn').selectFile('cypress/fixtures/imoveis/casa1.jpg');
+    cy.BotaoSalvar()
 });
