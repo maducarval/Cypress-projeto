@@ -15,8 +15,4 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
-import './imoveis'
-import './inscricao'
 import './login'
-import './moradores'
-import './ocupacao'

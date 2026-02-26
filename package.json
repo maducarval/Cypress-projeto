@@ -1,7 +1,7 @@
 {
-  "name": "E-pnr teste",
+  "name": "Cypress- teste",
   "version": "1.0.0",
-  "description": "Repositório do projeto Plano de Teste Geral E-PNR",
+  "description": "Este repositório contém um modelo de arquitetura de testes automatizados em Cypress orientado à reutilização",
   "main": "cypress.config.js",
   "scripts": {
     "test": "cypress run --reporter Landing"
